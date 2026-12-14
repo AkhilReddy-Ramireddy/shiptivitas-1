@@ -3,6 +3,11 @@
   font-size: 12px;
   padding: 20px;
   margin-bottom: 10px;
+  cursor: grab;
+}
+
+.Card.gu-mirror {
+  cursor: grabbing;
 }
 
 .Card-grey {
@@ -12,12 +17,12 @@
 
 .Card-blue {
   background-color: skyblue;
-  color: white;
+  color: black;
 }
 
 .Card-green {
   background-color: rgb(150, 190, 150);
-  color: white;
+  color: black;
 }
 
 .Card-title {

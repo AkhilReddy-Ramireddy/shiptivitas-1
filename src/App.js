@@ -12,10 +12,6 @@ class App extends Component {
       selectedTab: 'home',
     };
   }
-  renderShippingRequests() {
-    return (<Board />);
-  }
-
   renderNavigation() {
     return (<Navigation
       onClick={(tabName) => this.changeTab(tabName)}
@@ -23,22 +19,18 @@ class App extends Component {
       />);
   }
 
-  renderTabContent() {
-    switch(this.state.selectedTab) {
-      case 'home':
-      default:
-        return HomeTab();
-      case 'shipping-requests':
-        return this.renderShippingRequests();
-    }
-  }
   render() {
+    const showingBoard = this.state.selectedTab === 'shipping-requests';
+
     return (
       <div className="App">
         {this.renderNavigation()}
 
         <div className="App-body">
-          {this.renderTabContent()}
+          {!showingBoard && HomeTab()}
+          <div hidden={!showingBoard}>
+            <Board />
+          </div>
         </div>
       </div>
     );

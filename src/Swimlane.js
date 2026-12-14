@@ -11,14 +11,14 @@ export default class Swimlane extends React.Component {
           id={client.id}
           name={client.name}
           description={client.description}
-          status={client.status}
+          status={this.props.status}
         />
       );
     })
     return (
       <div className="Swimlane-column">
         <div className="Swimlane-title">{this.props.name}</div>
-        <div className="Swimlane-dragColumn" ref={this.props.dragulaRef}>
+        <div className="Swimlane-dragColumn" data-status={this.props.status} ref={this.props.dragulaRef}>
           {cards}
         </div>
       </div>);
